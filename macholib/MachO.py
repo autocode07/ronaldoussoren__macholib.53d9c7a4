@@ -177,7 +177,7 @@ class MachO(object):
             header.write(f)
 
 
-class MachOHeader(object):
+class MachOHeader():
     """
     Provides reading/writing the Mach-O header of a specific existing file.
 
