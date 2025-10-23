@@ -166,9 +166,9 @@ class MachO(object):
         elif header == MH_MAGIC_64:
             magic, hdr, endian = MH_MAGIC_64, mach_header_64, ">"
         elif header == MH_CIGAM_64:
-            magic, hdr, endian = MH_CIGAM_64, mach_header_64, "<"
-        else:
             raise ValueError("Unknown Mach-O header: 0x%08x in %r" % (header, fh))
+        else:
+            magic, hdr, endian = MH_CIGAM_64, mach_header_64, "<"
         hdr = MachOHeader(self, fh, offset, size, magic, hdr, endian, self.allow_unknown_load_commands)
         self.headers.append(hdr)
 
