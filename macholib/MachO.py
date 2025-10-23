@@ -411,7 +411,6 @@ class MachOHeader(object):
             )
         self.header.sizeofcmds += self.sizediff
         self.total_size = sizeof(self.mach_header) + self.header.sizeofcmds
-        self.sizediff = 0
 
     def write(self, fileobj):
         fileobj = fileview(fileobj, self.offset, self.size)
