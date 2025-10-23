@@ -384,17 +384,6 @@ class MachOHeader(object):
                     changed = True
         return changed
 
-    def rewriteDataForCommand(self, idx, data):
-        lc, cmd, old_data = self.commands[idx]
-        hdrsize = sizeof(lc.__class__) + sizeof(cmd.__class__)
-        align = struct.calcsize("Q")
-        data = data + (b"\x00" * (align - (len(data) % align)))
-        newsize = hdrsize + len(data)
-        self.commands[idx] = (lc, cmd, data)
-        self.changedHeaderSizeBy(newsize - lc.cmdsize)
-        lc.cmdsize, cmd.name = newsize, hdrsize
-        return True
-
     def synchronize_size(self):
         if (self.total_size + self.sizediff) > self.low_offset:
             raise ValueError(
